@@ -2,9 +2,9 @@
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-View_Project-blue?style=for-the-badge&logo=vercel)](https://e-store-internship-project.vercel.app/)
 
-A full-stack, fully functional E-Commerce web application built using the **MERN** stack (MongoDB, Express.js, React, Node.js). 
+A MERN stack (MongoDB, Express.js, React, Node.js) E-Commerce practice application.
 
-> **Note:** This project was developed as part of my **Internship Program**, aimed at building a robust, production-ready web application with modern industry standards.
+> **⚠️ Disclaimer:** This is a **practice project** developed for learning purposes during my **Internship Program**. While it demonstrates several core concepts of full-stack development, it is **not a fully functional production application**. Some features may be incomplete or meant purely for demonstration.
 
 ---
 
