@@ -68,9 +68,11 @@ const Navbar = () => {
                                             style={{ width: "35px", height: "35px", borderRadius: "50%", objectFit: "cover" }} 
                                         />
                                     </Link>
-                                    <Link to="/add-to-cart">
-                                        <img src="/cart.svg" alt="Cart" style={{ width: "35px", height: "35px" }} />
-                                    </Link>
+                                    {user?.role !== "admin" && (
+                                        <Link to="/add-to-cart">
+                                            <img src="/cart.svg" alt="Cart" style={{ width: "35px", height: "35px" }} />
+                                        </Link>
+                                    )}
                                     
                                     <button className="btn btn-danger" type="submit" onClick={handleLogout}>Log out</button>
                                 </div>

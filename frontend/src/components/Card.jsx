@@ -1,6 +1,8 @@
 import React from 'react';
+import { useAuth } from '../context/AuthContext';
 
 const Card = ({ item, handleProductDetail, handleAddToCart }) => {
+  const { user } = useAuth();
   const imageUrl = item.image
     ? (item.image.startsWith('http')
         ? item.image
@@ -29,12 +31,14 @@ const Card = ({ item, handleProductDetail, handleAddToCart }) => {
 
         <h6>₹ {item.price}</h6>
 
-        <button
-          className="btn btn-primary"
-          onClick={() => handleAddToCart(item._id || item.id)}
-        >
-          Add To Cart
-        </button>
+        {user?.role !== "admin" && (
+          <button
+            className="btn btn-primary"
+            onClick={() => handleAddToCart(item._id || item.id)}
+          >
+            Add To Cart
+          </button>
+        )}
 
         <button
           className="btn btn-warning ms-2"
