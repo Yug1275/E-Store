@@ -22,6 +22,14 @@ const Home = () => {
     fetchHello();
   }, []);
   
+  const handleShopNow = () => {
+    if (isAuthenticated) {
+      navigate('/shop');
+    } else {
+      navigate('/login');
+    }
+  };
+  
   return (
     <div className="container-fluid p-0">
     
