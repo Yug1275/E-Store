@@ -178,6 +178,90 @@ app.post("/api/user/upload-profile-image", protect, upload.single("image"), asyn
     return res.status(500).json({ message: "Server Error" });
   }
 });
+app.put("/api/user/update-profile", protect, async (req, res) => {
+  try {
+    const { email, phoneNumber } = req.body;
+    
+    // Check if new email is already taken by another user
+    if (email && email !== req.user.email) {
+      const emailExists = await User.findOne({ email });
+      if (emailExists) {
+        return res.status(400).json({ message: "Email already in use" });
+      }
+    }
+
+    const updatedUser = await User.findByIdAndUpdate(
+      req.user._id,
+      { 
+        ...(email && { email }), 
+        ...(phoneNumber && { phoneNumber }) 
+      },
+      { new: true }
+    );
+
+    return res.status(200).json({
+      message: "Profile updated successfully",
+      user: {
+        _id: updatedUser._id,
+        fullName: updatedUser.fullName,
+        email: updatedUser.email,
+        phoneNumber: updatedUser.phoneNumber,
+        role: updatedUser.role,
+        profileImage: updatedUser.profileImage,
+      }
+    });
+  } catch (error) {
+    console.log(error);
+    return res.status(500).json({ message: "Server Error" });
+  }
+});
+
+app.put("/api/user/change-password", protect, async (req, res) => {
+  try {
+    const { oldPassword, newPassword } = req.body;
+
+    const user = await User.findById(req.user._id);
+
+    const isMatch = await bcrypt.compare(oldPassword, user.password);
+    if (!isMatch) {
+      return res.status(400).json({ message: "Invalid old password" });
+    }
+
+    const hashedPassword = await bcrypt.hash(newPassword, 10);
+    user.password = hashedPassword;
+    await user.save();
+
+    return res.status(200).json({ message: "Password changed successfully" });
+  } catch (error) {
+    console.log(error);
+    return res.status(500).json({ message: "Server Error" });
+  }
+});
+
+app.delete("/api/user/remove-profile-image", protect, async (req, res) => {
+  try {
+    const updatedUser = await User.findByIdAndUpdate(
+      req.user._id,
+      { profileImage: "" },
+      { new: true }
+    );
+
+    return res.status(200).json({
+      message: "Profile image removed successfully",
+      user: {
+        _id: updatedUser._id,
+        fullName: updatedUser.fullName,
+        email: updatedUser.email,
+        phoneNumber: updatedUser.phoneNumber,
+        role: updatedUser.role,
+        profileImage: updatedUser.profileImage,
+      }
+    });
+  } catch (error) {
+    console.log(error);
+    return res.status(500).json({ message: "Server Error" });
+  }
+});
 
 app.listen(3000, () => {
   console.log("Server Running On Port 3000");
