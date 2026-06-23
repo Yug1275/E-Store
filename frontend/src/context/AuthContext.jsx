@@ -22,6 +22,11 @@ export const AuthProvider = ({ children }) => {
         localStorage.setItem("user", JSON.stringify(userData));
     };
 
+    const updateUser = (userData) => {
+        setUser(userData);
+        localStorage.setItem("user", JSON.stringify(userData));
+    };
+
     const logout = () => {
         setIsAuthenticated(false);
         setUser(null);
@@ -32,7 +37,7 @@ export const AuthProvider = ({ children }) => {
     };
 
     return (
-        <AuthContext.Provider value={{ isAuthenticated, user, token, login, logout }}>
+        <AuthContext.Provider value={{ isAuthenticated, user, token, login, logout, updateUser }}>
             {children}
         </AuthContext.Provider>
     );

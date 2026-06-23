@@ -62,7 +62,11 @@ const Navbar = () => {
                                 <div className="d-flex gap-3 align-items-center">
 
                                     <Link to="/profile">
-                                        <img src="/profile.svg" alt="Profile" style={{ width: "35px", height: "35px" }} />
+                                        <img 
+                                            src={user?.profileImage ? user.profileImage : "/profile.svg"} 
+                                            alt="Profile" 
+                                            style={{ width: "35px", height: "35px", borderRadius: "50%", objectFit: "cover" }} 
+                                        />
                                     </Link>
                                     <Link to="/add-to-cart">
                                         <img src="/cart.svg" alt="Cart" style={{ width: "35px", height: "35px" }} />

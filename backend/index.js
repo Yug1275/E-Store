@@ -10,6 +10,8 @@ import contactRoute from "./routes/ContactRoute.js";
 import categoryRoute from "./routes/CategoryRoute.js";
 import addToCartRoute from "./routes/AddToCartRoute.js";
 import orderRoute from "./routes/order.js";
+import upload from "./middleware/upload.js";
+import { protect } from "./middleware/authMiddleware.js";
 
 dotenv.config();
 
@@ -125,9 +127,12 @@ app.post("/login", async (req, res) => {
       message: "Login Successfully",
       token,
       user: {
+        _id: existingUser._id,
         fullName: existingUser.fullName,
         email: existingUser.email,
+        phoneNumber: existingUser.phoneNumber,
         role: existingUser.role,
+        profileImage: existingUser.profileImage,
       },
     });
 
@@ -139,6 +144,38 @@ app.post("/login", async (req, res) => {
       message: "Server Error",
     });
 
+  }
+});
+
+app.post("/api/user/upload-profile-image", protect, upload.single("image"), async (req, res) => {
+  try {
+    const userId = req.user._id; // protect middleware attaches user doc to req.user
+    const imagePath = req.file ? req.file.path : null;
+
+    if (!imagePath) {
+      return res.status(400).json({ message: "Image not uploaded" });
+    }
+
+    const updatedUser = await User.findByIdAndUpdate(
+      userId,
+      { profileImage: imagePath },
+      { new: true }
+    );
+
+    return res.status(200).json({
+      message: "Profile image updated successfully",
+      user: {
+        _id: updatedUser._id,
+        fullName: updatedUser.fullName,
+        email: updatedUser.email,
+        phoneNumber: updatedUser.phoneNumber,
+        role: updatedUser.role,
+        profileImage: updatedUser.profileImage,
+      }
+    });
+  } catch (error) {
+    console.log(error);
+    return res.status(500).json({ message: "Server Error" });
   }
 });
 
