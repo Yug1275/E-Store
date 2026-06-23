@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
+import Dashboard from './Dashboard';
 
 const Home = () => {
 
@@ -30,6 +31,10 @@ const Home = () => {
     }
   };
   
+  if (isAuthenticated && user?.role === "admin") {
+    return <Dashboard />;
+  }
+
   return (
     <div className="container-fluid p-0">
     

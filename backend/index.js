@@ -11,7 +11,8 @@ import categoryRoute from "./routes/CategoryRoute.js";
 import addToCartRoute from "./routes/AddToCartRoute.js";
 import orderRoute from "./routes/order.js";
 import upload from "./middleware/upload.js";
-import { protect } from "./middleware/authMiddleware.js";
+import { protect, admin } from "./middleware/authMiddleware.js";
+import Product from "./models/Product.js";
 
 dotenv.config();
 
@@ -256,6 +257,20 @@ app.delete("/api/user/remove-profile-image", protect, async (req, res) => {
         role: updatedUser.role,
         profileImage: updatedUser.profileImage,
       }
+    });
+  } catch (error) {
+    console.log(error);
+    return res.status(500).json({ message: "Server Error" });
+  }
+});
+app.get("/api/admin/dashboard-stats", protect, admin, async (req, res) => {
+  try {
+    const totalUsers = await User.countDocuments({});
+    const totalProducts = await Product.countDocuments({});
+
+    return res.status(200).json({
+      totalUsers,
+      totalProducts
     });
   } catch (error) {
     console.log(error);
