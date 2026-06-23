@@ -92,6 +92,7 @@ const AddToCart = () => {
             cartItems,
           });
           alert("Payment Successful");
+          await removeAll();
         },
       };
 
