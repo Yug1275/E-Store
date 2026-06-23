@@ -1,9 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
+import { useAuth } from '../context/AuthContext';
+import { useNavigate } from 'react-router-dom';
 
 const Home = () => {
 
   const [hello, setHello] = useState("");
+  const { user, isAuthenticated } = useAuth();
+  const navigate = useNavigate();
 
   const fetchHello = async () => {
     try {
@@ -17,17 +21,17 @@ const Home = () => {
   useEffect(() => {
     fetchHello();
   }, []);
-
+  
   return (
     <div className="container-fluid p-0">
     
       <div className="d-flex align-items-center">
         <div className="col-6 align-self-center p-5">
-          {hello && <h1>{hello}</h1>}
+          {hello && <h1>{hello}{user ? ` ${user.fullName}` : ''}</h1>}
           <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis, pulvinar dapibus leo. Vestibulum ante ipsum primis in faucibus.
+            Discover the latest trends and elevate your wardrobe with our exclusive collection. From everyday essentials to statement pieces, we offer high-quality clothing and accessories designed to make you look and feel your best. Shop now and define your unique style!
           </p>
-          <button className="btn btn-primary">Shop Now</button>
+          <button className="btn btn-primary" onClick={handleShopNow}>Shop Now</button>
         </div>
 
         <div className="col-6 d-flex justify-content-center">
