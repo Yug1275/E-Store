@@ -13,8 +13,9 @@ const Profile = () => {
     phoneNumber: user?.phoneNumber || "",
   });
 
+  const [otpSent, setOtpSent] = useState(false);
   const [passData, setPassData] = useState({
-    oldPassword: "",
+    otp: "",
     newPassword: "",
   });
 
@@ -71,14 +72,32 @@ const Profile = () => {
     }
   };
 
+  const handleSendOtp = async () => {
+    try {
+      setLoading(true);
+      const response = await axiosInstance.post("/api/user/forgot-password", { email: user.email });
+      alert(response.data.message);
+      setOtpSent(true);
+    } catch (error) {
+      alert(error.response?.data?.message || "Failed to send OTP");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const handleChangePassword = async (e) => {
     e.preventDefault();
     try {
       setLoading(true);
-      const response = await axiosInstance.put("/api/user/change-password", passData);
+      const response = await axiosInstance.post("/api/user/reset-password", { 
+        email: user.email, 
+        otp: passData.otp, 
+        newPassword: passData.newPassword 
+      });
       alert("Password changed successfully");
       setPasswordMode(false);
-      setPassData({ oldPassword: "", newPassword: "" });
+      setOtpSent(false);
+      setPassData({ otp: "", newPassword: "" });
     } catch (error) {
       console.log(error);
       alert(error.response?.data?.message || "Failed to change password");
@@ -195,20 +214,32 @@ const Profile = () => {
         )}
 
         {passwordMode && (
-          <form onSubmit={handleChangePassword}>
-            <div className="mb-3">
-              <label className="form-label">Old Password</label>
-              <input type="password" className="form-control" value={passData.oldPassword} onChange={(e) => setPassData({...passData, oldPassword: e.target.value})} required />
-            </div>
-            <div className="mb-3">
-              <label className="form-label">New Password</label>
-              <input type="password" className="form-control" value={passData.newPassword} onChange={(e) => setPassData({...passData, newPassword: e.target.value})} required />
-            </div>
-            <div className="d-flex gap-2">
-              <button type="submit" className="btn btn-primary flex-grow-1" disabled={loading}>Update</button>
-              <button type="button" className="btn btn-secondary flex-grow-1" onClick={() => setPasswordMode(false)} disabled={loading}>Cancel</button>
-            </div>
-          </form>
+          <div>
+            {!otpSent ? (
+              <div className="text-center">
+                <p>To change your password, we'll send an OTP to your email:<br/><strong>{user.email}</strong></p>
+                <div className="d-flex gap-2">
+                  <button type="button" className="btn btn-primary flex-grow-1" onClick={handleSendOtp} disabled={loading}>Send OTP</button>
+                  <button type="button" className="btn btn-secondary flex-grow-1" onClick={() => setPasswordMode(false)} disabled={loading}>Cancel</button>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleChangePassword}>
+                <div className="mb-3">
+                  <label className="form-label">OTP</label>
+                  <input type="text" className="form-control" value={passData.otp} onChange={(e) => setPassData({...passData, otp: e.target.value})} required />
+                </div>
+                <div className="mb-3">
+                  <label className="form-label">New Password</label>
+                  <input type="password" className="form-control" value={passData.newPassword} onChange={(e) => setPassData({...passData, newPassword: e.target.value})} required />
+                </div>
+                <div className="d-flex gap-2">
+                  <button type="submit" className="btn btn-primary flex-grow-1" disabled={loading}>Update</button>
+                  <button type="button" className="btn btn-secondary flex-grow-1" onClick={() => { setPasswordMode(false); setOtpSent(false); }} disabled={loading}>Cancel</button>
+                </div>
+              </form>
+            )}
+          </div>
         )}
 
       </div>

@@ -7,6 +7,10 @@ const Login = () => {
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const [forgotPasswordMode, setForgotPasswordMode] = useState(false);
+    const [otpSent, setOtpSent] = useState(false);
+    const [otp, setOtp] = useState("");
+    const [newPassword, setNewPassword] = useState("");
 
     const { login } = useAuth();
     const navigate = useNavigate();
@@ -34,7 +38,7 @@ const Login = () => {
       } catch (error) {
 
         alert(
-          error.response.data.message
+          error.response?.data?.message || "Login failed"
         );
 
       }
@@ -48,6 +52,34 @@ const Login = () => {
         await loginUser();
     }
 
+    const handleSendOtp = async () => {
+        if (!email) {
+            alert("Please enter an email address");
+            return;
+        }
+        try {
+            const response = await axiosInstance.post("/api/user/forgot-password", { email });
+            alert(response.data.message);
+            setOtpSent(true);
+        } catch (error) {
+            alert(error.response?.data?.message || "Failed to send OTP");
+        }
+    };
+
+    const handleResetPassword = async (e) => {
+        e.preventDefault();
+        try {
+            const response = await axiosInstance.post("/api/user/reset-password", { email, otp, newPassword });
+            alert(response.data.message);
+            setForgotPasswordMode(false);
+            setOtpSent(false);
+            setOtp("");
+            setNewPassword("");
+        } catch (error) {
+            alert(error.response?.data?.message || "Failed to reset password");
+        }
+    };
+
     return (
         <>
 
@@ -58,20 +90,57 @@ const Login = () => {
                     padding: "60px",
                     borderRadius: "35px"
                 }}>
-                    <h1 className="text-center">Login</h1>
-                    <form onSubmit={handleSubmit}>
-                        <div class="mb-3">
-                            <label for="exampleInputEmail1" class="form-label">Email address</label>
-                            <input type="email" class="form-control" onChange={(e) => setEmail(e.target.value)} />
-                            <div class="form-text">We'll never share your email with anyone else.</div>
-                        </div>
-                        <div class="mb-3">
-                            <label for="exampleInputPassword1" class="form-label">Password</label>
-                            <input type="password" class="form-control" onChange={(e) => setPassword(e.target.value)} />
-                        </div>
+                    <h1 className="text-center">{forgotPasswordMode ? "Forgot Password" : "Login"}</h1>
+                    
+                    {!forgotPasswordMode ? (
+                        <form onSubmit={handleSubmit}>
+                            <div className="mb-3">
+                                <label htmlFor="exampleInputEmail1" className="form-label">Email address</label>
+                                <input type="email" className="form-control" onChange={(e) => setEmail(e.target.value)} value={email} />
+                                <div className="form-text">We'll never share your email with anyone else.</div>
+                            </div>
+                            <div className="mb-3">
+                                <label htmlFor="exampleInputPassword1" className="form-label">Password</label>
+                                <input type="password" className="form-control" onChange={(e) => setPassword(e.target.value)} value={password} />
+                            </div>
+                            <div className="mt-3 mb-3">
+                                <a href="#" onClick={(e) => { e.preventDefault(); setForgotPasswordMode(true); }}>Forgot Password?</a>
+                            </div>
 
-                        <button type="submit" class="btn btn-primary">Submit</button>
-                    </form>
+                            <button type="submit" className="btn btn-primary">Submit</button>
+                            
+                        </form>
+                    ) : (
+                        <div>
+                            {!otpSent ? (
+                                <div>
+                                    <div className="mb-3">
+                                        <label className="form-label">Email address</label>
+                                        <input type="email" className="form-control" onChange={(e) => setEmail(e.target.value)} value={email} />
+                                    </div>
+                                    <button type="button" className="btn btn-primary" onClick={handleSendOtp}>Send OTP</button>
+                                    <div className="mt-3">
+                                        <a href="#" onClick={(e) => { e.preventDefault(); setForgotPasswordMode(false); }}>Back to Login</a>
+                                    </div>
+                                </div>
+                            ) : (
+                                <form onSubmit={handleResetPassword}>
+                                    <div className="mb-3">
+                                        <label className="form-label">OTP</label>
+                                        <input type="text" className="form-control" onChange={(e) => setOtp(e.target.value)} value={otp} required />
+                                    </div>
+                                    <div className="mb-3">
+                                        <label className="form-label">New Password</label>
+                                        <input type="password" className="form-control" onChange={(e) => setNewPassword(e.target.value)} value={newPassword} required />
+                                    </div>
+                                    <button type="submit" className="btn btn-primary">Reset Password</button>
+                                    <div className="mt-3">
+                                        <a href="#" onClick={(e) => { e.preventDefault(); setForgotPasswordMode(false); setOtpSent(false); }}>Cancel</a>
+                                    </div>
+                                </form>
+                            )}
+                        </div>
+                    )}
 
                 </div>
 

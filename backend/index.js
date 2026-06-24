@@ -14,6 +14,7 @@ import upload from "./middleware/upload.js";
 import { protect, admin } from "./middleware/authMiddleware.js";
 import Product from "./models/Product.js";
 import Category from "./models/Category.js";
+import sendEmail from "./middleware/email.js";
 
 dotenv.config();
 
@@ -264,6 +265,67 @@ app.delete("/api/user/remove-profile-image", protect, async (req, res) => {
     return res.status(500).json({ message: "Server Error" });
   }
 });
+
+app.post("/api/user/forgot-password", async (req, res) => {
+  try {
+    const { email } = req.body;
+    const user = await User.findOne({ email });
+
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    const otp = Math.floor(100000 + Math.random() * 900000).toString();
+    
+    // Set OTP and expiry (10 mins)
+    user.resetPasswordOtp = otp;
+    user.resetPasswordOtpExpiry = Date.now() + 10 * 60 * 1000;
+    await user.save();
+
+    await sendEmail(
+      email,
+      "Password Reset OTP",
+      `Your OTP for password reset is: ${otp}. It is valid for 10 minutes.`
+    );
+
+    return res.status(200).json({ message: "OTP sent to your email" });
+  } catch (error) {
+    console.log(error);
+    return res.status(500).json({ message: "Server Error" });
+  }
+});
+
+app.post("/api/user/reset-password", async (req, res) => {
+  try {
+    const { email, otp, newPassword } = req.body;
+    
+    const user = await User.findOne({ email });
+
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    if (user.resetPasswordOtp !== otp) {
+      return res.status(400).json({ message: "Invalid OTP" });
+    }
+
+    if (user.resetPasswordOtpExpiry < Date.now()) {
+      return res.status(400).json({ message: "OTP has expired" });
+    }
+
+    const hashedPassword = await bcrypt.hash(newPassword, 10);
+    user.password = hashedPassword;
+    user.resetPasswordOtp = null;
+    user.resetPasswordOtpExpiry = null;
+    await user.save();
+
+    return res.status(200).json({ message: "Password reset successful" });
+  } catch (error) {
+    console.log(error);
+    return res.status(500).json({ message: "Server Error" });
+  }
+});
+
 app.get("/api/admin/dashboard-stats", protect, admin, async (req, res) => {
   try {
     const totalUsers = await User.countDocuments({});
