@@ -109,7 +109,7 @@ const ManageCategory = () => {
 
     return (
         <div className="container mt-4">
-            <h1 className="mb-4">Manage Category</h1>
+            <h1 className="mb-4 text-center">Manage Category</h1>
             <form onSubmit={handleSubmit}>
                 <div className="mb-3">
                     <label className="form-label fw-semibold">Category Name:</label>

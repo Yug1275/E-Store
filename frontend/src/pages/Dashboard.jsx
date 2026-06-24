@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import axiosInstance from '../services/axiosInstance';
 
 const Dashboard = () => {
-  const [stats, setStats] = useState({ totalProducts: 0, totalUsers: 0 });
+  const [stats, setStats] = useState({ totalProducts: 0, totalCategories: 0 });
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -35,9 +35,9 @@ const Dashboard = () => {
         </div>
         <div className="col-md-6 mb-4">
           <div className="card shadow-sm border-0 h-100 p-5 text-center" style={{ backgroundColor: '#f8f9fa', borderRadius: '20px' }}>
-            <h3 className="text-success display-3 fw-bold mb-3">{stats.totalUsers}</h3>
-            <p className="fs-5 text-muted mb-4">Total Users</p>
-            <button onClick={() => alert("Manage users functionality coming soon!")} className="btn btn-success mt-auto px-4 py-2 fs-5" style={{ borderRadius: '10px' }}>Manage Users</button>
+            <h3 className="text-success display-3 fw-bold mb-3">{stats.totalCategories}</h3>
+            <p className="fs-5 text-muted mb-4">Total Categories</p>
+            <Link to="/manage-category" className="btn btn-success mt-auto px-4 py-2 fs-5" style={{ borderRadius: '10px' }}>Manage Categories</Link>
           </div>
         </div>
       </div>

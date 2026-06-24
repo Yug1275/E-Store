@@ -32,15 +32,7 @@ const Contact = () => {
       <div className="d-flex justify-content-between align-items-start">
 
         <div style={{ flex: '0 0 600px' }}>
-          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3656.916929533457!2d72.73523378885497!3d23.57142680000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395db511543ef2c1%3A0x7b10821a77b9e1ac!2sUpavan%20Bungalows%2C%20Vijapur!5e0!3m2!1sen!2sin!4v1780984118100!5m2!1sen!2sin"
-            width="600"
-            height="390"
-            style={{ border: 0 }}
-            allowFullScreen=""
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          ></iframe>
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3671.6302453968074!2d72.56554087350808!3d23.03734471578014!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e9d2ef0e077d7%3A0x893d1817b1493105!2sBrainyBeam%20Technologies%20Pvt.%20Ltd.!5e0!3m2!1sen!2sin!4v1782274607913!5m2!1sen!2sin" width="600" height="390" style={{border:0}} allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
         </div>
 
         <div className="ms-5" style={{ flex: '1 1 auto' }}>

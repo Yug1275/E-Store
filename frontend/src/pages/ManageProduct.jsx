@@ -118,19 +118,10 @@ const ManageProduct = () => {
     };
 
     return (
-        <div >
-            <div className="row justify-content-center">
-                <div className="col-md-10">
-                    <div>
-                        <div>
-                            <h1 className="text-center mb-4 text-primary">Manage Products</h1>
-                            <p className="lead text-center text-muted">
-                                Welcome to the Admin Product Management Dashboard. Here you can edit, add, or remove products.
-                            </p>
-
-                            <div>
+                <div className="container mt-4">
+                            <h1 className="mb-4 text-center">Manage Products</h1> 
                                 <form onSubmit={handleSubmit}>
-                                    <div>
+                                    <div  className="mb-3">
                                         <label className="form-label fw-semibold">
                                             Product Name
                                         </label>
@@ -228,7 +219,7 @@ const ManageProduct = () => {
                                         </button>
                                     </div>
                                 </form>
-                            </div>
+                            
 
                             <div className="table-responsive mt-5">
                                 <table className="table align-middle">
@@ -277,12 +268,7 @@ const ManageProduct = () => {
                                     </tbody>
                                 </table>
                             </div>
-
-                        </div>
-                    </div>
                 </div>
-            </div>
-        </div>
     );
 };
 

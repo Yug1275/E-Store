@@ -13,6 +13,7 @@ import orderRoute from "./routes/order.js";
 import upload from "./middleware/upload.js";
 import { protect, admin } from "./middleware/authMiddleware.js";
 import Product from "./models/Product.js";
+import Category from "./models/Category.js";
 
 dotenv.config();
 
@@ -267,10 +268,12 @@ app.get("/api/admin/dashboard-stats", protect, admin, async (req, res) => {
   try {
     const totalUsers = await User.countDocuments({});
     const totalProducts = await Product.countDocuments({});
+    const totalCategories = await Category.countDocuments({});
 
     return res.status(200).json({
       totalUsers,
-      totalProducts
+      totalProducts,
+      totalCategories
     });
   } catch (error) {
     console.log(error);
