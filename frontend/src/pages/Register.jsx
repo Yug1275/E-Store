@@ -1,8 +1,10 @@
 import React, { useState } from 'react'
+import { useNavigate } from 'react-router-dom';
 import axiosInstance from '../services/axiosInstance';
 
 const Register = () => {
 
+    const navigate = useNavigate();
     const [email, setEmail] = useState("");
     const [fullName, setFullName] = useState("");
     const [phoneNumber, setPhoneNumber] = useState("");
@@ -23,6 +25,7 @@ const Register = () => {
         );
 
         alert(response.data.message);
+        navigate('/login');
 
       } catch (error) {
 
